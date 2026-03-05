@@ -54,8 +54,8 @@ export default function ChatContainer({ messages, setMessages, userId }) {
   };
 
   return (
-    <div className="flex flex-col h-full max-w-4xl mx-auto px-4 sm:px-6">
-      <div ref={chatRef} className="flex-1 min-h-0 overflow-y-auto py-6 space-y-4 smooth-scroll">
+    <div className="flex flex-col w-full max-w-4xl mx-auto h-full">
+      <div ref={chatRef} className="flex-1 overflow-y-auto py-6 space-y-4 smooth-scroll">
         {messages.length === 0 && !loading && (
           <div className="text-center mt-20 text-gray-400 text-2xl font-semibold animate-pulse">
             Ask MiniAI anything 🚀

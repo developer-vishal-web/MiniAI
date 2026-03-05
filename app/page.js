@@ -26,9 +26,9 @@ export default function Home() {
   }, [userId]);
 
   return (
-    <div className="flex flex-col h-dvh bg-white dark:bg-black">
+    <div className="flex flex-col h-screen ">
       <Navbar setMessages={setMessages} userId={userId} />
-      <div className="flex-1">
+      <div className="flex-1 overflow-hidden px-4 sm:px-6">
         <ChatContainer messages={messages} setMessages={setMessages} userId={userId} />
       </div>
     </div>
