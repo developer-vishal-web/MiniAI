@@ -4,16 +4,16 @@ import { useState } from "react";
 import Image from "next/image";
 import ThemeToggle from "@/components/ThemeToggle";
 
-export default function Navbar({ setMessages }) {
+export default function Navbar({ setMessages, userId }) {
   const [isClearing, setIsClearing] = useState(false);
 
   const handleClearChat = async () => {
     const confirmed = confirm("Are you sure you want to clear the chat?");
-    if (!confirmed) return;
+    if (!confirmed || !userId) return;
 
     try {
       setIsClearing(true);
-      await fetch("/api/chat?userId=demoUser", { method: "DELETE" });
+      await fetch(`/api/chat?userId=${userId}`, { method: "DELETE" });
 
       setMessages([]);
     } catch (error) {

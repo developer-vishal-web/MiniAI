@@ -5,7 +5,7 @@ import MessageBubble from "./MessageBubble";
 import ChatInput from "./ChatInput";
 import Loader from "./Loader";
 
-export default function ChatContainer({ messages, setMessages }) {
+export default function ChatContainer({ messages, setMessages, userId }) {
   const [loading, setLoading] = useState(false);
   const chatRef = useRef(null);
 
@@ -16,7 +16,7 @@ export default function ChatContainer({ messages, setMessages }) {
   }, [messages, loading]);
 
   const handleSend = async (text) => {
-    if (!text.trim()) return;
+    if (!text.trim() || !userId) return;
 
     const userMessage = {
       role: "user",
@@ -31,7 +31,7 @@ export default function ChatContainer({ messages, setMessages }) {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: "demoUser", message: text }),
+        body: JSON.stringify({ userId, message: text }),
       });
 
       const data = await response.json();
@@ -54,8 +54,8 @@ export default function ChatContainer({ messages, setMessages }) {
   };
 
   return (
-    <div className="flex flex-col h-[85vh] max-w-4xl mx-auto px-4 sm:px-6">
-      <div ref={chatRef} className="flex-1 overflow-y-auto py-6 space-y-4 smooth-scroll">
+    <div className="flex flex-col h-full max-w-4xl mx-auto px-4 sm:px-6">
+      <div ref={chatRef} className="flex-1 min-h-0 overflow-y-auto py-6 space-y-4 smooth-scroll">
         {messages.length === 0 && !loading && (
           <div className="text-center mt-20 text-gray-400 text-2xl font-semibold animate-pulse">
             Ask MiniAI anything 🚀

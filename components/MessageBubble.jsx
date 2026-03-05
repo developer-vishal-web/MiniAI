@@ -25,7 +25,7 @@ export default function MessageBubble({ message }) {
   return (
     <div className={`flex ${isUser ? "justify-end" : "justify-start"} mb-4`}>
       <div
-        className={`max-w-[80%] md:max-w-[85%] px-4 py-3 rounded-2xl text-sm sm:text-base leading-relaxed shadow-sm break-words whitespace-pre-wrap ${
+        className={`max-w-[80%] md:max-w-[85%] px-4 py-3 rounded-2xl text-sm sm:text-base leading-relaxed shadow-sm wrap-break-word whitespace-pre-wrap ${
           isUser
             ? "bg-blue-500 text-white"
             : "bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-100"

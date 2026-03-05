@@ -5,7 +5,6 @@ import { connectDB } from "@/lib/db";
 import Chat from "@/models/Chat";
 import { generateAIResponse } from "@/lib/gemini";
 
-// POST: send message + store user + assistant, cap history
 export async function POST(req) {
   try {
     await connectDB();
@@ -30,14 +29,12 @@ export async function POST(req) {
       });
     }
 
-    // push user + assistant messages
     chat.messages.push(
       { role: "user", content: message },
       { role: "assistant", content: aiReply }
     );
 
-    // keep only last 100 messages
-    const LIMIT = 100; // change to 50 if you prefer
+    const LIMIT = 100; 
     if (chat.messages.length > LIMIT) {
       chat.messages = chat.messages.slice(-LIMIT);
     }
@@ -54,7 +51,6 @@ export async function POST(req) {
   }
 }
 
-// GET: fetch history for this user
 export async function GET(req) {
   try {
     await connectDB();
@@ -85,7 +81,6 @@ export async function GET(req) {
   }
 }
 
-// DELETE: clear chat for this user
 export async function DELETE(req) {
   try {
     await connectDB();
